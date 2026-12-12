@@ -1,0 +1,21 @@
+<form [formRoot]="loginForm" class="card">
+  <h1>Products admin</h1>
+
+  <label for="email">Email</label>
+  <input id="email" type="email" [formField]="loginForm.email" />
+  @if (loginForm.email().touched() && loginForm.email().invalid()) {
+    <small class="error">{{ loginForm.email().errors()[0].message }}</small>
+  }
+
+  <label for="password">Password</label>
+  <input id="password" type="password" [formField]="loginForm.password" />
+  @if (loginForm.password().touched() && loginForm.password().invalid()) {
+    <small class="error">{{ loginForm.password().errors()[0].message }}</small>
+  }
+
+  @for (error of loginForm().errors(); track $index) {
+    <p class="error">{{ error.message }}</p>
+  }
+
+  <button type="submit" [disabled]="loginForm().submitting()">Sign in</button>
+</form>

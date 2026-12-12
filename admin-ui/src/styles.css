@@ -1,0 +1,158 @@
+/* Plain styles for the admin page: no UI library */
+:root {
+  --accent: #2563eb;
+  --danger: #b91c1c;
+  --muted: #6b7280;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: #111827;
+  background: #f3f4f6;
+}
+
+body {
+  margin: 0;
+  padding: 32px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 16px;
+}
+
+.card {
+  max-width: 380px;
+  margin: 64px auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+}
+
+label {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+input {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+button {
+  padding: 8px 16px;
+  font-size: 1rem;
+  color: white;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button.secondary {
+  color: var(--accent);
+  background: white;
+  border: 1px solid var(--accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.card button {
+  margin-top: 16px;
+}
+
+.error {
+  color: var(--danger);
+  margin: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.bar h1 {
+  margin: 0 auto 0 0;
+}
+
+.message {
+  padding: 12px 16px;
+  background: #e0e7ff;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+td button + button {
+  margin-left: 8px;
+}
+
+.session {
+  color: var(--muted);
+}
+
+.live {
+  padding: 4px 10px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  background: #e5e7eb;
+  border-radius: 999px;
+}
+
+.live.on {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.live.on::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  background: #16a34a;
+  border-radius: 50%;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fef3c7;
+  border-radius: 8px;
+}
+
+.alert button {
+  margin-left: auto;
+}
+
+tr.new {
+  animation: flash 3s ease-out;
+}
+
+@keyframes flash {
+  from {
+    background: #fde68a;
+  }
+}

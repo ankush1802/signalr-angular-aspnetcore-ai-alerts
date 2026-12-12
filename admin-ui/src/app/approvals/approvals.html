@@ -1,0 +1,60 @@
+<header class="bar">
+  <h1>Price change requests</h1>
+  <span class="live" [class.on]="live()">{{ live() ? 'Live' : 'Offline' }}</span>
+  <span>{{ auth.claims()?.email }}</span>
+  <button class="secondary" (click)="logout()">Sign out</button>
+</header>
+
+@if (alert(); as a) {
+  <p class="alert">
+    New request {{ a.id }} from {{ a.proposedBy }}: {{ productName(a.productId) }}
+    {{ a.oldPrice | number: '1.2-2' }} → {{ a.newPrice | number: '1.2-2' }}
+    <button class="secondary" (click)="alert.set(null)">OK</button>
+  </p>
+}
+
+@if (message()) {
+  <p class="message">{{ message() }}</p>
+}
+
+@if (requests.error()) {
+  <p class="error">Could not load the requests.</p>
+}
+
+@if (requests.hasValue()) {
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Product</th>
+        <th>Old price</th>
+        <th>New price</th>
+        <th>Reason</th>
+        <th>Proposed by</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of requests.value(); track r.id) {
+        <tr [class.new]="r.id === alert()?.id">
+          <td>{{ r.id }}</td>
+          <td>{{ productName(r.productId) }}</td>
+          <td>{{ r.oldPrice | number: '1.2-2' }}</td>
+          <td>{{ r.newPrice | number: '1.2-2' }}</td>
+          <td>{{ r.reason }}</td>
+          <td>{{ r.proposedBy }}</td>
+          <td>
+            <button (click)="review(r, 'approve')">Approve</button>
+            <button class="secondary" (click)="review(r, 'reject')">Reject</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7">No pending requests.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+
+<p class="session">Access token valid until {{ auth.tokens()?.expiresAt | date: 'HH:mm:ss' }}</p>
